@@ -6,7 +6,24 @@ defmodule Wallsplash.Runner do
   use GenServer
   require Logger
 
-  @searches ["space", "cloudy sky", "rainy sky"]
+  @searches [
+    "space",
+    "cloudy sky",
+    "rainy sky",
+    "forest",
+    "dark forest",
+    "cozy room",
+    "rainy forest",
+    "foggy city",
+    "neon",
+    "moon",
+    "mysterious moon",
+    "blur",
+    "rainy window",
+    "sunny day",
+    "tree in sun",
+    "nature"
+  ]
   @storage_dir "/Users/aayushmau5/Unwall"
 
   def start_link(_) do
