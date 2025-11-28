@@ -7,7 +7,7 @@ defmodule Wallsplash.Runner do
   require Logger
 
   @searches ["space", "cloudy sky", "rainy sky"]
-  @storage_dir ""
+  @storage_dir "/Users/aayushmau5/Unwall"
 
   def start_link(_) do
     GenServer.start_link(__MODULE__, nil)
@@ -30,8 +30,8 @@ defmodule Wallsplash.Runner do
         Logger.error("Failed to set wallpaper: #{inspect(reason)}")
     end
 
-    # Every 10 minutes
-    Process.send_after(self(), :change_wallpaper, 600_000)
+    # Every 30 minutes
+    Process.send_after(self(), :change_wallpaper, 1_800_000)
     {:noreply, Map.update(state, :num_calls, 0, &(&1 + 1))}
   end
 
